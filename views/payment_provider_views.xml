@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_form_divit" model="ir.ui.view">
+        <field name="name">payment.provider.form.divit</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='credentials']" position="inside">
+                <group invisible="code != 'divit'">
+                    <group name="divit_credentials">
+                        <field name="divit_test_api_key" 
+                               password="True"
+                               invisible="state != 'test'" 
+                               required="code == 'divit' and state == 'test'"/>
+                        <field name="divit_prod_api_key" 
+                               password="True"
+                               invisible="state == 'test'" 
+                               required="code == 'divit' and state == 'enabled'"/>
+                        <field name="divit_webhook_secret_key" 
+                                invisible="state != 'enabled'" 
+                                required="code == 'divit' and state == 'enabled'"/>
+                        <field name="divit_test_webhook_secret_key"
+                                invisible="state != 'test'" 
+                                required="code == 'divit' and state == 'test'"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
