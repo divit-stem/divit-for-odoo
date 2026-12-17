@@ -60,11 +60,11 @@ Before deploying, please note the following platform limitations:
     ```bash
     git clone https://github.com/divit-stem/divit-for-odoo.git
     ```
-2.  Move the folder into your custom Odoo addons path (e.g., `/mnt/extra-addons/payment_divit`).
+2.  Copy the `payment_divit` folder (the module) into your custom Odoo addons path (e.g., `/mnt/extra-addons/payment_divit`).
 3.  If you are running Odoo inside a Docker container, map the repository path inside your `docker-compose.yml`:
     ```yaml
     volumes:
-      - /path/to/divit-for-odoo:/mnt/extra-addons/payment_divit
+      - /path/to/divit-for-odoo/payment_divit:/mnt/extra-addons/payment_divit
     ```
 
 ### Activating the Module
